@@ -12,7 +12,7 @@ O **Toque de Corneta** é uma ferramenta web simples e rápida que permite acess
 - 📱 **Totalmente responsivo** - funciona perfeitamente no celular
 - ⚡ **Carregamento rápido** - otimizado para performance
 - 🎯 **Interface intuitiva** - fácil de usar durante estudos
-- 📊 **Forma de onda real** de cada toque, que também serve para avançar e voltar
+- 📊 **Forma de onda real** de cada toque - deslize nela para avançar e voltar
 - 🔍 **SEO otimizado** - preparado para AdSense
 - 🛡️ **LGPD compliant** - banner de consentimento de cookies
 - ⚙️ **Configuração centralizada** - um arquivo para todas as configurações
@@ -36,12 +36,14 @@ toque-de-corneta/
 │   │   └── styles.css
 │   ├── js/
 │   │   ├── script.js (lista e reprodução)
-│   │   ├── sounds.js (toques, descrições e formas de onda)
+│   │   ├── sounds.js (nomes e formas de onda)
 │   │   ├── ads.js (AdSense)
 │   │   ├── config.example.js (renomear para config.js)
 │   │   └── cookie-consent.js
 │   ├── images/
-│   │   └── favicon.png
+│   │   ├── favicon.png
+│   │   ├── linkedin.svg
+│   │   └── github.svg
 │   └── sounds/
 │       ├── sentido.mp3
 │       ├── descansar.mp3

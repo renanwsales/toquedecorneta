@@ -15,20 +15,11 @@
 	<link rel="stylesheet" href="assets/css/styles.css?v=2">
 </head>
 <body data-ads>
-	<header class="site-header">
-		<div class="wrap">
-			<nav aria-label="Principal">
-				<a href="index.html">Toques</a>
-				<a href="guia.html">Guia</a>
-				<a href="como-usar.html">Como usar</a>
-				<a href="faq.html" aria-current="page">Perguntas</a>
-			</nav>
-			<h1>Perguntas frequentes</h1>
-			<p class="lead">Dúvidas comuns sobre o site.</p>
-		</div>
+	<header>
+		<h1>Perguntas frequentes</h1>
 	</header>
 
-	<main class="wrap text">
+	<main class="text">
 		<h2>Como funciona o site?</h2>
 		<p>O Toque de Corneta é uma ferramenta online que permite ouvir os principais toques militares diretamente no navegador. Basta apertar o botão do toque desejado.</p>
 		<h2>Posso usar no celular?</h2>
@@ -42,19 +33,23 @@
 		<h2>O site é gratuito?</h2>
 		<p>Sim, o Toque de Corneta é completamente gratuito. Mantemos o site através de anúncios discretos que não interferem na experiência de uso.</p>
 		<aside class="ad" data-ad="faq" aria-label="Publicidade" hidden></aside>
+		<a class="back" href="index.html">Voltar aos toques</a>
 	</main>
 
-	<footer class="site-footer">
-		<div class="wrap">
-			<p>Desenvolvido por <strong>Renan Sales</strong></p>
-			<div class="footer-links">
-				<a href="sobre.html">Sobre</a>
-				<a href="contato.html">Contato</a>
-				<a href="privacy.html">Política de Privacidade</a>
-				<button type="button" data-open-consent>Preferências de anúncios</button>
-				<a href="https://www.linkedin.com/in/renan-sales/" target="_blank" rel="noopener">LinkedIn</a>
-				<a href="https://github.com/renanwsales" target="_blank" rel="noopener">GitHub</a>
-			</div>
+	<footer>
+		<p>Desenvolvido por <strong>Renan Sales</strong></p>
+		<div>
+			<a href="https://www.linkedin.com/in/renan-sales/" target="_blank" rel="noopener"><img src="assets/images/linkedin.svg" alt="">LinkedIn</a>
+			<a href="https://github.com/renanwsales" target="_blank" rel="noopener"><img src="assets/images/github.svg" alt="">GitHub</a>
+		</div>
+		<div>
+			<a href="guia.html">Guia dos Toques</a>
+			<a href="como-usar.html">Como usar</a>
+			<a href="faq.html">FAQ</a>
+			<a href="sobre.html">Sobre</a>
+			<a href="contato.html">Contato</a>
+			<a href="privacy.html">Política de Privacidade</a>
+			<button type="button" class="link" data-open-consent>Preferências de anúncios</button>
 		</div>
 	</footer>
 
