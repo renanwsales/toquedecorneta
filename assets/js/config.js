@@ -11,9 +11,9 @@ const AD_SENSE_CONFIG = {
     // Código de cada bloco de anúncio (o número de data-ad-slot no painel do AdSense)
     // Vazio = bloco oculto
     slots: {
-        toques: '', // página inicial, depois da lista
-        guia: '',   // no meio do guia
-        faq: ''     // no fim das perguntas
+        toques: '2996564819', // página inicial, depois da lista
+        guia: '1683483143',   // no meio do guia
+        faq: '9370401473'     // no fim das perguntas
     },
     
     // Configurações de contato
