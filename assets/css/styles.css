@@ -39,7 +39,7 @@ main a { color: inherit; text-underline-offset: 3px; }
 
 /* Botões dos toques */
 #groups h2 { margin: 32px 0 10px; font-size: 1.6rem; }
-#groups section:first-child h2 { margin-top: 4px; }
+#groups section:first-child h2 { margin-top: 24px; }
 .list { display: grid; gap: 10px; }
 
 .sound { --played: 0%; position: relative; scroll-margin-top: 16px; }
@@ -108,6 +108,40 @@ main a { color: inherit; text-underline-offset: 3px; }
 .active .progress { display: block; }
 .sound:has(.progress:focus-visible) .wave { outline: 3px solid var(--red); outline-offset: 3px; }
 
+/* Ação principal: treinar, próximo toque */
+.action, .option, .listen {
+	display: block;
+	width: 100%;
+	min-height: 60px;
+	padding: 14px 16px;
+	border: 2px solid var(--blue);
+	border-radius: 12px;
+	background: #ffffff;
+	color: var(--blue);
+	font: inherit;
+	font-size: 1.3rem;
+	font-stretch: 75%;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+.action, main a.action { border-color: var(--red); background: var(--red); color: #ffffff; }
+.action:focus-visible { outline-color: var(--blue); }
+
+/* Treino */
+#treino h2 { margin-top: 0; font-size: 1.6rem; outline: none; }
+#treino h2.score { font-size: 3rem; text-align: center; }
+.listen { margin-bottom: 20px; border-color: var(--brass); background: var(--brass); }
+.option:disabled { opacity: 0.55; cursor: default; }
+.option.right { opacity: 1; border-color: #1d7a3f; background: #1d7a3f; color: #ffffff; }
+.option.wrong { opacity: 1; border-color: var(--red); color: var(--red); text-decoration: line-through; }
+.feedback { min-height: 1.5em; margin: 16px 0; font-size: 1.2rem; font-weight: 700; text-align: center; }
+.missed:not(:empty) { margin-bottom: 24px; }
+.action + .option { margin-top: 10px; }
+
 .error { margin: 6px 0 0; color: var(--red); }
 
 /* Páginas de texto */
@@ -127,7 +161,7 @@ main .back {
 	text-decoration: none;
 }
 
-main .ad + .back { margin-top: 48px; }
+main .ad + .back, main #treino ~ .back { margin-top: 56px; }
 
 /* Anúncios: afastados dos botões para evitar cliques acidentais */
 .ad { margin-top: 40px; text-align: center; }

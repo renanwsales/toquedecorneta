@@ -73,7 +73,8 @@ function createGroup(group) {
 	return section;
 }
 
-document.getElementById('groups').append(...SOUND_GROUPS.map(createGroup));
+// Só a página inicial tem a lista; o treino usa createRow no resultado
+document.getElementById('groups')?.append(...SOUND_GROUPS.map(createGroup));
 
 // Links do guia (index.html#alto) chegam antes de a lista existir
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

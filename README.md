@@ -12,6 +12,7 @@ O **Toque de Corneta** é uma ferramenta web simples e rápida que permite acess
 - 📱 **Totalmente responsivo** - funciona perfeitamente no celular
 - ⚡ **Carregamento rápido** - otimizado para performance
 - 🎯 **Interface intuitiva** - fácil de usar durante estudos
+- 🎯 **Modo treino** - ouvir o toque, escolher o nome e ver o placar
 - 📊 **Forma de onda real** de cada toque - deslize nela para avançar e voltar
 - 🔍 **SEO otimizado** - preparado para AdSense
 - 🛡️ **LGPD compliant** - banner de consentimento de cookies
@@ -37,6 +38,7 @@ toque-de-corneta/
 │   ├── js/
 │   │   ├── script.js (lista e reprodução)
 │   │   ├── sounds.js (grupos, nomes e formas de onda)
+│   │   ├── treino.js (modo treino)
 │   │   ├── ads.js (AdSense)
 │   │   ├── config.example.js (renomear para config.js)
 │   │   └── cookie-consent.js
@@ -51,6 +53,7 @@ toque-de-corneta/
 │       ├── firme.mp3
 │       └── ... (13 outros toques)
 ├── index.html
+├── treino.html
 ├── sobre.html
 ├── como-usar.html
 ├── guia.html
