@@ -166,6 +166,8 @@ main .ad + .back, main #treino ~ .back { margin-top: 56px; }
 /* Anúncios: afastados dos botões para evitar cliques acidentais */
 .ad { margin-top: 40px; text-align: center; }
 .ad p { margin: 0 0 6px; color: var(--muted); font-size: 0.8rem; }
+/* Sem anúncio disponível: esconde o espaço vazio */
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 .ad-placeholder {
 	display: grid;
 	place-items: center;
