@@ -197,7 +197,7 @@ O site está preparado para Google AdSense com:
    - Cole em `slots` no `config.js` (`toques`, `guia`, `faq`). Bloco vazio fica oculto
    - Em `localhost` aparece só a posição do anúncio, sem chamar o Google
 
-5. **Ao alterar CSS ou JS**, aumente o `?v=2` nos arquivos HTML: o cache dura 1 mês
+5. **Ao alterar CSS ou JS**, aumente o `?v=3` nos arquivos HTML: o cache dura 1 mês
 
 **Vantagens da configuração centralizada:**
 - ✅ **Um local só** para alterar todas as configurações
