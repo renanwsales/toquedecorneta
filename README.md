@@ -36,7 +36,7 @@ toque-de-corneta/
 │   │   └── styles.css
 │   ├── js/
 │   │   ├── script.js (lista e reprodução)
-│   │   ├── sounds.js (nomes e formas de onda)
+│   │   ├── sounds.js (grupos, nomes e formas de onda)
 │   │   ├── ads.js (AdSense)
 │   │   ├── config.example.js (renomear para config.js)
 │   │   └── cookie-consent.js

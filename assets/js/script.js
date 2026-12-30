@@ -66,7 +66,14 @@ function stop() {
 	current = null;
 }
 
-document.getElementById('list').append(...SOUNDS.map(createRow));
+function createGroup(group) {
+	const section = document.createElement('section');
+	section.innerHTML = `<h2>${group.title}</h2><div class="list"></div>`;
+	section.querySelector('.list').append(...group.sounds.map(createRow));
+	return section;
+}
+
+document.getElementById('groups').append(...SOUND_GROUPS.map(createGroup));
 
 // Links do guia (index.html#alto) chegam antes de a lista existir
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

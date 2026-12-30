@@ -38,6 +38,8 @@ main a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
 /* Botões dos toques */
+#groups h2 { margin: 32px 0 10px; font-size: 1.6rem; }
+#groups section:first-child h2 { margin-top: 4px; }
 .list { display: grid; gap: 10px; }
 
 .sound { --played: 0%; position: relative; scroll-margin-top: 16px; }
