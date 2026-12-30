@@ -12,7 +12,8 @@ O **Toque de Corneta** é uma ferramenta web simples e rápida que permite acess
 - 📱 **Totalmente responsivo** - funciona perfeitamente no celular
 - ⚡ **Carregamento rápido** - otimizado para performance
 - 🎯 **Interface intuitiva** - fácil de usar durante estudos
-- 📊 **Barra de progresso** - controle de reprodução com seek
+- 🎯 **Modo treino** - ouvir o toque, escolher o nome e ver o placar
+- 📊 **Forma de onda real** de cada toque - deslize nela para avançar e voltar
 - 🔍 **SEO otimizado** - preparado para AdSense
 - 🛡️ **LGPD compliant** - banner de consentimento de cookies
 - ⚙️ **Configuração centralizada** - um arquivo para todas as configurações
@@ -35,15 +36,16 @@ toque-de-corneta/
 │   ├── css/
 │   │   └── styles.css
 │   ├── js/
-│   │   ├── script.js
+│   │   ├── script.js (lista e reprodução)
+│   │   ├── sounds.js (grupos, nomes e formas de onda)
+│   │   ├── treino.js (modo treino)
+│   │   ├── ads.js (AdSense)
 │   │   ├── config.example.js (renomear para config.js)
 │   │   └── cookie-consent.js
 │   ├── images/
 │   │   ├── favicon.png
 │   │   ├── linkedin.svg
-│   │   ├── github.svg
-│   │   ├── atlas.jpeg
-│   │   └── atlas1.jpeg
+│   │   └── github.svg
 │   └── sounds/
 │       ├── sentido.mp3
 │       ├── descansar.mp3
@@ -51,6 +53,7 @@ toque-de-corneta/
 │       ├── firme.mp3
 │       └── ... (13 outros toques)
 ├── index.html
+├── treino.html
 ├── sobre.html
 ├── como-usar.html
 ├── guia.html
@@ -188,6 +191,13 @@ O site está preparado para Google AdSense com:
 
 3. **Configure o domínio no .htaccess:**
    - Substitua `toquedecorneta.com.br` pelo seu domínio
+
+4. **Informe os blocos de anúncio:**
+   - No AdSense, crie um bloco "Display" para cada posição e copie o número de `data-ad-slot`
+   - Cole em `slots` no `config.js` (`toques`, `guia`, `faq`). Bloco vazio fica oculto
+   - Em `localhost` aparece só a posição do anúncio, sem chamar o Google
+
+5. **Ao alterar CSS ou JS**, aumente o `?v=3` nos arquivos HTML: o cache dura 1 mês
 
 **Vantagens da configuração centralizada:**
 - ✅ **Um local só** para alterar todas as configurações

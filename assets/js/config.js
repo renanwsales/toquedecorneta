@@ -8,6 +8,14 @@ const AD_SENSE_CONFIG = {
     // Seu AdSense ID para ads.txt (ex: f08c47fec0942fa0)
     adsenseId: 'f08c47fec0942fa0',
     
+    // Código de cada bloco de anúncio (o número de data-ad-slot no painel do AdSense)
+    // Vazio = bloco oculto
+    slots: {
+        toques: '2996564819', // página inicial, depois da lista
+        guia: '1683483143',   // no meio do guia
+        faq: '9370401473'     // no fim das perguntas
+    },
+    
     // Configurações de contato
     contact: {
         email: 'renanwsales@gmail.com',

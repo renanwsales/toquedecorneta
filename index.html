@@ -1,96 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toque de Corneta</title>
-    <meta name="description" content="Ouça rapidamente os principais toques de corneta usados em formações e cerimônias. Site simples, rápido e compatível com celular.">
-    <link rel="icon" type="image/png" href="assets/images/favicon.png">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <script src="assets/js/config.js"></script>
-    <script>
-        // Carrega o script do AdSense com o Client ID dinâmico
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + getAdSenseClientId();
-        script.crossOrigin = 'anonymous';
-        document.head.appendChild(script);
-    </script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Toque de Corneta: ouça os 17 toques militares</title>
+	<meta name="description" content="Ouça e treine os 17 principais toques de corneta usados em formações e cerimônias militares. Grátis e feito para o celular.">
+	<link rel="canonical" href="https://www.toquedecorneta.com.br/">
+	<meta name="theme-color" content="#16244a">
+	<meta name="google-adsense-account" content="ca-pub-8220840186059560">
+	<link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..800&display=swap">
+	<link rel="stylesheet" href="assets/css/styles.css?v=3">
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>🎺 Toque de Corneta</h1>
-        </header>
+<body data-ads>
+	<header>
+		<h1>🎺 Toque de Corneta</h1>
+	</header>
 
-        <!-- Anúncio no topo -->
-        <div class="ads-container">
-            <ins class="adsbygoogle"
-                style="display:block"
-                data-ad-client=""
-                data-ad-format="auto"
-                data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </div>
+	<main>
+		<a class="action" href="treino.html">Treinar de ouvido</a>
+		<div id="groups"></div>
+		<noscript><p>Ative o JavaScript do navegador para ouvir os toques.</p></noscript>
 
-        <main>
-            <div id="list" class="list"></div>
-            <div class="ads-container">
-                <ins class="adsbygoogle"
-                    style="display:block"
-                    data-ad-client=""
-                    data-ad-format="auto"
-                    data-full-width-responsive="true"></ins>
-                <script>
-                    (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
-            </div>
-        </main>
+		<aside class="ad" data-ad="toques" aria-label="Publicidade" hidden></aside>
+	</main>
 
-        <!-- Anúncio no final -->
-        <div class="ads-container">
-            <ins class="adsbygoogle"
-                style="display:block"
-                data-ad-client=""
-                data-ad-format="auto"
-                data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </div>
-    </div>
+	<footer>
+		<p>Desenvolvido por <strong>Renan Sales</strong></p>
+		<div>
+			<a href="https://www.linkedin.com/in/renan-sales/" target="_blank" rel="noopener"><img src="assets/images/linkedin.svg" alt="">LinkedIn</a>
+			<a href="https://github.com/renanwsales" target="_blank" rel="noopener"><img src="assets/images/github.svg" alt="">GitHub</a>
+		</div>
+		<div>
+			<a href="guia.html">Guia dos Toques</a>
+			<a href="como-usar.html">Como usar</a>
+			<a href="faq.html">FAQ</a>
+			<a href="sobre.html">Sobre</a>
+			<a href="contato.html">Contato</a>
+			<a href="privacy.html">Política de Privacidade</a>
+			<button type="button" class="link" data-open-consent>Preferências de anúncios</button>
+		</div>
+	</footer>
 
-    <!-- Rodapé com LinkedIn e GitHub -->
-    <footer>
-        <p>Desenvolvido por <strong>Renan Sales</strong></p>
-        <div>
-            <a href="https://www.linkedin.com/in/renan-sales/" target="_blank">
-                <img src="assets/images/linkedin.svg" alt="LinkedIn">LinkedIn
-            </a>
-            <a href="https://github.com/renanwsales" target="_blank">
-                <img src="assets/images/github.svg" alt="GitHub">GitHub
-            </a>
-            <a href="contato.html">Contato</a>
-            <a href="sobre.html">Sobre</a>
-            <a href="como-usar.html">Como usar</a>
-            <a href="guia.html">Guia dos Toques</a>
-            <a href="faq.html">FAQ</a>
-            <a href="privacy.html">Política de Privacidade</a>
-        </div>
-    </footer>
-
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/cookie-consent.js"></script>
-    <script>
-        // Preenche os data-ad-client dinamicamente
-        document.addEventListener('DOMContentLoaded', function() {
-            const adElements = document.querySelectorAll('[data-ad-client=""]');
-            adElements.forEach(element => {
-                element.setAttribute('data-ad-client', getAdSenseClientId());
-            });
-        });
-    </script>
+	<script src="assets/js/config.js?v=3"></script>
+	<script src="assets/js/sounds.js?v=3"></script>
+	<script src="assets/js/script.js?v=3"></script>
+	<script src="assets/js/ads.js?v=3"></script>
+	<script src="assets/js/cookie-consent.js?v=3"></script>
 </body>
 </html>

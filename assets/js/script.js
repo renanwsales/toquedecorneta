@@ -1,107 +1,80 @@
-// Use only the original 17 items in the same order as before
-const SOUNDS = [
-	{ id: 'sentido', label: 'Sentido' },
-	{ id: 'descansar', label: 'Descansar' },
-	{ id: 'cobrir', label: 'Cobrir' },
-	{ id: 'firme', label: 'Firme' },
-	{ id: 'direita_volver', label: 'Direita Volver' },
-	{ id: 'esquerda_volver', label: 'Esquerda Volver' },
-	{ id: 'meia_volta_volver', label: 'Meia Volta Volver' },
-	{ id: 'apresentar_arma', label: 'Apresentar Arma' },
-	{ id: 'ombro_arma', label: 'Ombro Arma' },
-	{ id: 'descansar_arma', label: 'Descansar Arma' },
-	{ id: 'ordinario_marche', label: 'Ordinário Marche' },
-	{ id: 'marcar_passo', label: 'Marcar Passo' },
-	{ id: 'alto', label: 'Alto' },
-	{ id: 'olhar_a_direita', label: 'Olhar à Direita' },
-	{ id: 'olhar_frente', label: 'Olhar Frente' },
-	{ id: 'em_direcao_a_direita', label: 'Em Direção à Direita' },
-	{ id: 'em_direcao_a_esquerda', label: 'Em Direção à Esquerda' }
-];
+// Lista de toques e reprodução. Os dados ficam em sounds.js.
+let current = null; // { row, audio }
 
-let currentAudio = null;
-let currentButton = null;
-let progressInterval = null;
+// Desenha a forma de onda como barras verticais centralizadas
+function waveSvg(values, className) {
+	const bars = values.map((v, i) => `M${i * 4 + 0.5} ${50 - v / 2}h2.5v${v}h-2.5z`).join('');
+	return `<svg class="${className}" viewBox="0 0 ${values.length * 4} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${bars}"/></svg>`;
+}
 
-function createButton(item) {
-	const button = document.createElement('div');
-	button.className = 'sound-button';
-	button.setAttribute('role', 'button');
-	button.setAttribute('tabindex', '0');
-	button.dataset.id = item.id;
-	button.innerHTML = `${item.label}<div class="progress-bar"><div class="progress"></div></div>`;
+function setProgress(row, percent) {
+	row.style.setProperty('--played', percent + '%');
+	row.querySelector('input').value = percent;
+}
 
-	button.addEventListener('click', () => playSound(button, item.id));
-	button.addEventListener('keydown', (e) => {
-		if (e.key === 'Enter' || e.key === ' ') {
-			e.preventDefault();
-			playSound(button, item.id);
-		}
+function createRow(sound) {
+	const row = document.createElement('div');
+	row.className = 'sound';
+	row.id = sound.id;
+	row.innerHTML = `
+		<button type="button" class="sound-button">
+			<span class="name">${sound.label}</span>
+			<span class="wave">${waveSvg(sound.wave, 'base')}${waveSvg(sound.wave, 'played')}</span>
+		</button>
+		<input type="range" class="progress" min="0" max="100" step="0.1" value="0" aria-label="Posição em ${sound.label}">
+		<p class="error" role="alert" hidden>Não foi possível tocar. Verifique a internet e tente de novo.</p>`;
+
+	row.querySelector('button').addEventListener('click', () => {
+		if (current && current.row === row) stop();
+		else play(row, sound);
 	});
-
-	return button;
+	row.querySelector('input').addEventListener('input', (e) => {
+		if (!current || !(current.audio.duration > 0)) return;
+		current.audio.currentTime = (e.target.value / 100) * current.audio.duration;
+	});
+	return row;
 }
 
-function renderList(items) {
-	const list = document.getElementById('list');
-	list.innerHTML = '';
-	for (const item of items) {
-		list.appendChild(createButton(item));
-	}
-}
+function play(row, sound) {
+	stop();
+	const audio = new Audio(`assets/sounds/${sound.id}.mp3`);
+	const session = { row, audio };
+	current = session;
+	row.querySelector('.error').hidden = true;
+	row.classList.add('active');
 
-function playSound(button, id) {
-	stopAllSounds();
-
-	const audio = new Audio(`assets/sounds/${id}.mp3`);
-	currentAudio = audio;
-	currentButton = button;
-	currentButton.classList.add('active');
-
-	audio.currentTime = 0;
-	audio.play();
-
-	const progress = currentButton.querySelector('.progress');
-	const bar = currentButton.querySelector('.progress-bar');
-
-	if (bar) {
-		bar.onclick = (e) => {
-			const rect = bar.getBoundingClientRect();
-			const percent = (e.clientX - rect.left) / rect.width;
-			if (isFinite(audio.duration) && audio.duration > 0) {
-				audio.currentTime = Math.max(0, Math.min(audio.duration, percent * audio.duration));
-			}
-		};
-	}
-
-	progressInterval = setInterval(() => {
-		if (audio && isFinite(audio.duration) && audio.duration > 0) {
-			const percentage = (audio.currentTime / audio.duration) * 100;
-			progress.style.width = percentage + '%';
+	const update = () => {
+		if (current !== session) return;
+		if (audio.duration > 0 && !audio.seeking) {
+			setProgress(row, (audio.currentTime / audio.duration) * 100);
 		}
-	}, 100);
-
-	audio.onended = () => stopAllSounds();
+		requestAnimationFrame(update);
+	};
+	audio.addEventListener('ended', () => { if (current === session) stop(); });
+	audio.play().then(update).catch(() => {
+		if (current !== session) return; // parado pelo usuário
+		stop();
+		row.querySelector('.error').hidden = false;
+	});
 }
 
-function stopAllSounds() {
-	if (currentAudio) {
-		currentAudio.pause();
-		try { currentAudio.currentTime = 0; } catch (_) {}
-	}
-	if (currentButton) {
-		currentButton.classList.remove('active');
-		const progress = currentButton.querySelector('.progress');
-		if (progress) progress.style.width = '0%';
-	}
-	clearInterval(progressInterval);
-	currentAudio = null;
-	currentButton = null;
+function stop() {
+	if (!current) return;
+	current.audio.pause();
+	current.row.classList.remove('active');
+	setProgress(current.row, 0);
+	current = null;
 }
 
-// Initialize
-document.addEventListener('DOMContentLoaded', () => {
-	renderList(SOUNDS);
-});
+function createGroup(group) {
+	const section = document.createElement('section');
+	section.innerHTML = `<h2>${group.title}</h2><div class="list"></div>`;
+	section.querySelector('.list').append(...group.sounds.map(createRow));
+	return section;
+}
 
+// Só a página inicial tem a lista; o treino usa createRow no resultado
+document.getElementById('groups')?.append(...SOUND_GROUPS.map(createGroup));
 
+// Links do guia (index.html#alto) chegam antes de a lista existir
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
